@@ -1,0 +1,167 @@
+/* =========================================
+        Mobile-Friendly Responsive Views
+   ========================================= */
+
+/* --- LARGE TABLETS & SMALL LAPTOPS (Max 1024px) --- */
+@media screen and (max-width: 1024px) {
+    .hero-title {
+        font-size: 80px;
+    }
+    
+    .about-grid,
+    .primary-resume-grid,
+    .secondary-resume-grid,
+    .project-grid,
+    .contact-grid {
+        grid-template-columns: 1fr; /* Stack columns */
+        gap: 40px;
+    }
+
+    .experience-badge {
+        display: none;
+    }
+    
+    /* Ensure the resume columns have proper spacing */
+    .primary-resume-column:first-child,
+    .secondary-resume-column:first-child {
+        margin-bottom: 20px;
+    }
+}
+
+/* --- TABLETS (Max 768px - e.g., iPad Mini, Chrome Tablet View) --- */
+@media screen and (max-width: 768px) {
+    /* 1. NAVIGATION DROPDOWN */
+    .hamburger {
+        display: block;
+        background: transparent;
+        border: none;
+        font-size: 24px;
+        color: var(--primary-blue);
+        cursor: pointer;
+        z-index: 1001;
+    }
+
+    /* Hide original nav links and prepare mobile menu */
+    .nav-menu {
+        position: fixed;
+        top: 80px; /* Below header */
+        right: -100%; /* Hide off-screen */
+        width: 250px;
+        height: calc(100vh - 80px);
+        background: var(--white);
+        box-shadow: -5px 0 15px rgba(0,0,0,0.1);
+        transition: 0.4s ease-in-out;
+        padding: 20px;
+        z-index: 1000;
+    }
+
+    /* Active state to slide in */
+    .nav-menu.active {
+        right: 0;
+    }
+
+    .nav-links {
+        flex-direction: column;
+        gap: 0;
+    }
+
+    .nav-links li {
+        width: 100%;
+    }
+
+    .nav-links a {
+        display: block;
+        padding: 15px 0;
+        font-size: 16px;
+        border-bottom: 1px solid #eee;
+    }
+
+    .nav-links a::after {
+        display: none; /* Remove underline hover effect on mobile */
+    }
+    
+    .nav-links a.active {
+        color: var(--primary-blue);
+        border-bottom-color: var(--primary-blue);
+    }
+
+    /* 2. HERO SECTION */
+    #home {
+        margin-top: 0;
+        padding: 0 5%;
+        height: 100vh;
+    }
+
+    .hero-title {
+        font-size: 45px;
+    }
+
+    .hero-subtitle {
+        font-size: 18px;
+    }
+
+    .hero-desc {
+        font-size: 16px;
+    }
+
+    /* 3. SERVICES MARQUEE */
+    .service-card {
+        width: 280px; /* Slightly smaller for tablet */
+        padding: 30px 20px;
+    }
+
+    .ss-header-size {
+        font-size: 24px;
+    }
+
+    /* 4. CONTACT SECTION */
+    .contact-image-wrapper img {
+        max-width: 100%;
+    }
+}
+
+/* --- MOBILE PHONES (Max 480px - e.g., iPhone, Android) --- */
+@media screen and (max-width: 480px) {
+    section {
+        padding: 60px 0;
+    }
+
+    .section-title,
+    .about-section-title,
+    .service-section-title,
+    .secondary-section-title {
+        font-size: 28px;
+    }
+
+    .hero-title {
+        font-size: 36px;
+    }
+
+    .about-text h3 {
+        font-size: 22px;
+    }
+
+    .about-details {
+        grid-template-columns: 1fr; /* Stack Name, Email etc. vertically */
+    }
+
+    .level-grid {
+        grid-template-columns: 1fr; /* Stack progress bars */
+    }
+
+    .service-card {
+        width: 240px; /* Compact cards for mobile */
+    }
+
+    .contact-info h2 {
+        font-size: 28px;
+    }
+
+    /* Adjust back to top button */
+    #backToTop {
+        bottom: 20px;
+        right: 20px;
+        width: 40px;
+        height: 40px;
+    }
+}
